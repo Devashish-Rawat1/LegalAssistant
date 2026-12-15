@@ -2,7 +2,7 @@
 .env
 
 # Vector store (regenerate via ingest.py, don't commit)
-chroma_db_legal/
+chroma_db_legal_bot_part1/
 
 # Python
 __pycache__/
@@ -17,5 +17,8 @@ venv/
 
 # Jupyter
 .ipynb_checkpoints/
+
+eval_results/*
+
 
 
