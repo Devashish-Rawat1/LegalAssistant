@@ -19,18 +19,14 @@ Requires:
 import os
 
 import streamlit as st
-from dotenv import load_dotenv
 
-from session import ChatSession, SessionManager
-from vector_store import get_vector_store
+# Importing legalassistant.config loads GROQ_API_KEY (and anything else) from the repo's
+# .env into the process environment; a real environment variable takes precedence.
+from legalassistant.chat import ChatSession, SessionManager
+from legalassistant.logging_config import configure_logging
+from legalassistant.vectorstore import get_vector_store
 
-# Load GROQ_API_KEY (and anything else) from a .env file in the repo root,
-# if one exists, into the process environment. This runs once per server
-# process (Streamlit re-executes this script on every rerun, but that's
-# fine — load_dotenv() is cheap and idempotent). If GROQ_API_KEY is
-# already set as a real environment variable, override=False (the
-# default) leaves it alone rather than clobbering it with .env's value.
-load_dotenv()
+configure_logging()
 
 st.set_page_config(page_title="LegalAssistant", page_icon="⚖️", layout="centered")
 
