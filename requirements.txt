@@ -7,3 +7,4 @@ langchain-chroma
 langchain-core
 sentence-transformers
 python-dotenv
+streamlit
